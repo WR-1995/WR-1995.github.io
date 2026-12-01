@@ -65,22 +65,22 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 // ---------- 2. 皮肤切换 ----------
 const THEME_KEY = 'wr-site-theme';
 const THEMES = [
-  { id: 'paper', label: '暖色纸感', short: '纸感' },
-  { id: 'dark', label: '暗色电影感', short: '深色' },
-  { id: 'light', label: '极简黑白', short: '黑白' },
+  { id: 'dark', label: '纯黑夜场', short: '夜场' },
+  { id: 'paper', label: '米白纸感', short: '米白' },
+  { id: 'light', label: '极简白', short: '纯白' },
 ];
 const themeBtn = document.getElementById('themeBtn');
 const root = document.documentElement;
 
 function applyTheme(id) {
-  // paper 是默认皮肤，不加 data-theme 属性；另两套加属性覆盖变量
-  if (id && id !== 'paper') root.setAttribute('data-theme', id);
+  // dark 是默认皮肤，不加 data-theme 属性；另两套加属性覆盖变量
+  if (id && id !== 'dark') root.setAttribute('data-theme', id);
   else root.removeAttribute('data-theme');
 
   if (themeBtn) {
-    const next = nextTheme(id || 'paper');
+    const next = nextTheme(id || 'dark');
     themeBtn.textContent = '换成' + next.short;
-    themeBtn.title = '当前：' + (THEMES.find((t) => t.id === (id || 'paper')) || THEMES[0]).label;
+    themeBtn.title = '当前：' + (THEMES.find((t) => t.id === (id || 'dark')) || THEMES[0]).label;
   }
 }
 
@@ -91,12 +91,12 @@ function nextTheme(id) {
 
 let saved = null;
 try { saved = localStorage.getItem(THEME_KEY); } catch (e) { saved = null; }
-const startTheme = THEMES.some((t) => t.id === saved) ? saved : 'paper';
+const startTheme = THEMES.some((t) => t.id === saved) ? saved : 'dark';
 applyTheme(startTheme);
 
 if (themeBtn) {
   themeBtn.addEventListener('click', () => {
-    const current = root.getAttribute('data-theme') || 'paper';
+    const current = root.getAttribute('data-theme') || 'dark';
     const next = nextTheme(current);
     applyTheme(next.id);
     try { localStorage.setItem(THEME_KEY, next.id); } catch (e) { /* 隐身模式忽略 */ }
@@ -1469,4 +1469,17 @@ if (pagerEl) {
       });
     });
   }
+})();
+
+// ---------- 内页编号：把 [ 01 ]、[ 02 ] 直接写进属性，不依赖 CSS 计数器 ----------
+(function numberSections() {
+  var secs = document.querySelectorAll('.panel.section');
+  Array.prototype.forEach.call(secs, function (panel, i) {
+    var num = ('0' + (i + 1)).slice(-2);
+    panel.setAttribute('data-num', num);
+    var head = panel.querySelector('.section-head');
+    if (head) head.setAttribute('data-num', num);
+    var h2 = panel.querySelector('.section-head h2');
+    if (h2) h2.setAttribute('data-num', num);
+  });
 })();

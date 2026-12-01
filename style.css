@@ -8,7 +8,30 @@
    ========================================================== */
 
 :root {
-  /* 典藏米白（默认）——展签纸的颜色 */
+  /* 纯黑夜场（默认）—— 和 Design World 首屏一套语言 */
+  --bg: #000000;
+  --ink: #ffffff;
+  --muted: #9a9aa1;
+  --hair: rgba(255, 255, 255, 0.14);
+  --accent: #cfcfd6;
+  --faint: rgba(255, 255, 255, 0.3);
+  --thumb-a: rgba(255, 255, 255, 0.05);
+  --thumb-b: #0b0b0d;
+  --panel: #0a0a0b;
+  --grain: 0.05;
+  color-scheme: dark;
+
+  --serif: "Songti SC", "Source Han Serif SC", "Noto Serif SC", "SimSun", serif;
+  --sans: "Poppins", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", system-ui, sans-serif;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, "Courier New", monospace;
+
+  --wrap: 1180px;
+  --pad: clamp(22px, 5.5vw, 96px);
+  --ease: cubic-bezier(.22, .68, .24, 1);
+}
+
+/* 米白纸感：原来那套暖色，现在变成备选皮肤 */
+html[data-theme="paper"] {
   --bg: #f2f0eb;
   --ink: #0c0c0b;
   --muted: #6e6c66;
@@ -20,29 +43,6 @@
   --panel: #faf9f6;
   --grain: 0.03;
   color-scheme: light;
-
-  --serif: "Songti SC", "Source Han Serif SC", "Noto Serif SC", "SimSun", serif;
-  --sans: "Inter", "Helvetica Neue", "Segoe UI", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
-  --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, "Courier New", monospace;
-
-  --wrap: 1180px;
-  --pad: clamp(22px, 5.5vw, 96px);
-  --ease: cubic-bezier(.22, .68, .24, 1);
-}
-
-/* 夜场：模板下半段那种纯黑画廊 */
-html[data-theme="dark"] {
-  --bg: #080808;
-  --ink: #f4f2ec;
-  --muted: #8f8c85;
-  --hair: rgba(244, 242, 236, 0.16);
-  --accent: #c9603f;
-  --faint: rgba(244, 242, 236, 0.3);
-  --thumb-a: rgba(201, 96, 63, 0.14);
-  --thumb-b: #141414;
-  --panel: #0e0e0e;
-  --grain: 0.045;
-  color-scheme: dark;
 }
 
 /* 白场：最干净的一档 */
@@ -1691,8 +1691,7 @@ html:not(.has-js) .intro { display: none; }
   align-items: flex-end;
 }
 .section-head h2::before {
-  counter-increment: sec;
-  content: "[ 0" counter(sec) " ]";
+  content: "[ " attr(data-num) " ]";
   display: block;
   margin-bottom: 10px;
   font-family: var(--mono);
@@ -2409,10 +2408,9 @@ html.on-stage .progress { background: var(--stage-ink, #101112); }
    内页也放大：标题跟首屏一个量级，正文加大，右上角压巨型编号
    ========================================================== */
 .section-head { position: relative; }
-.pager { counter-reset: secmark; }
+.pager { counter-reset: sec secmark; }
 .section-head::before {
-  counter-increment: secmark;
-  content: "0" counter(secmark);
+  content: attr(data-num);
   position: absolute;
   right: 0;
   top: -.28em;
@@ -2843,4 +2841,15 @@ html.on-stage .stage-read { opacity: 0; pointer-events: none; }
 }
 @media (max-width: 420px) {
   .dw-nav-links li:nth-child(2) { display: none; }
+}
+
+/* 夜场正文别用纯白，眼睛累 */
+body .about-body p,
+body .section-lead,
+body .services p,
+body .faq-item p,
+body .flow p,
+body .post-desc,
+body .gallery-lead {
+  color: color-mix(in srgb, var(--ink) 80%, transparent);
 }
