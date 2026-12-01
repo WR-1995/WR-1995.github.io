@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>乾坤工作室 · AI 辅助设计</title>
+<meta name="description" content="乾坤工作室 —— AI 辅助设计，可定制。影像、AI 系统、网站建站，欢迎交流学习。">
+<meta name="theme-color" content="#e9e9e7">
+<meta property="og:title" content="乾坤工作室 · AI 辅助设计">
+<meta property="og:description" content="AI 辅助设计，可定制；欢迎交流学习。">
+<meta property="og:type" content="website">
+<!-- 先把皮肤定下来，避免刷新时闪一下另一种底色；这段必须放在样式表前面 -->
+<script>
+  (function () {
+    try {
+      document.documentElement.classList.add('has-js');
+      var t = localStorage.getItem('wr-site-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f3ede2'/%3E%3Ctext x='32' y='42' font-size='24' text-anchor='middle' fill='%23a3522b' font-family='serif' font-weight='bold'%3EWR%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<!-- 给搜索引擎看的结构化信息（别人搜「王瑞 AI设计」时更可能认出来） -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "WR-满足您的需求",
+  "description": "AI 相关 · AI 视频与内容生产 · AI 设计，主理人王瑞。",
+  "worksFor": { "@type": "Organization", "name": "乾坤工作室" },
+  "knowsAbout": ["AI 视频制作", "短剧", "分镜脚本", "定制 Bot", "本地部署大模型", "RAG 知识库"]
+}
+</script>
+</head>
+<body class="pager-body">
+
+<!-- 开场封面：一直轻微呼吸/流光，点一下才进主界面 -->
+<button class="intro" id="intro" type="button" aria-label="点击进入网站">
+  <canvas class="intro-canvas" id="introCanvas" aria-hidden="true"></canvas>
+  <span class="intro-frame" aria-hidden="true"></span>
+  <span class="intro-inner">
+    <span class="intro-plate">
+      <span class="intro-mark">乾坤</span>
+      <span class="intro-line"></span>
+      <span class="intro-sub">AI 辅助设计 · 可定制</span>
+      <span class="intro-hint">点击进入</span>
+    </span>
+  </span>
+</button>
+
+<!-- 顶部阅读进度：一条细线跟着滚动走 -->
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- 键盘用户按 Tab 第一下就能跳过导航直奔正文 -->
+<a class="skip" href="#about">跳到正文</a>
+
+<!-- ============ 顶部导航：想加/删入口就改这里 ============ -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="#hero">乾坤工作室<span class="brand-tail">-AI 辅助设计</span></a>
+    <nav class="nav-links">
+      <a href="#about">关于</a>
+      <a href="#works">作品</a>
+      <a href="#service">服务</a>
+      <a href="#site">建站</a>
+      <a href="#faq">问答</a>
+      <a href="#blog">日常</a>
+      <a href="#contact">联系</a>
+    </nav>
+    <!-- 皮肤切换：点一下在三套配色里循环，选择会记在浏览器里 -->
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换配色">换皮肤</button>
+  </div>
+</header>
+
+<main class="pager" id="pager">
+
+  <!-- ============ 首屏 ============ -->
+  <section class="panel hero" id="hero" data-exhibit="0">
+    <div class="stage-grid" aria-hidden="true"></div>
+    <div class="hero-top">
+      <span class="hero-kicker">AI 辅助设计 / STUDIO</span>
+      <span class="hero-kicker-2" id="stageNo">01 / 03</span>
+    </div>
+
+    <div class="stage-scene">
+      <div class="stage-3d">
+        <h1 class="hero-title" id="stageWord">乾坤<span class="title-line">工作室</span></h1>
+
+        <div class="stage-cube" id="stageCube" role="img" aria-label="可拖动的玻璃方块，拖动可以旋转">
+          <div class="cube">
+            <div class="face face--f">
+              <span class="face-no">乾坤</span>
+              <span class="face-cap">工作室 / STUDIO</span>
+            </div>
+            <div class="face face--b">
+              <span class="face-no">03</span>
+              <span class="face-cap">创意 / CREATIVE</span>
+            </div>
+            <div class="face face--r">
+              <span class="face-no">01</span>
+              <span class="face-cap">影像 / VIDEO</span>
+            </div>
+            <div class="face face--l">
+              <span class="face-no">02</span>
+              <span class="face-cap">工程 / SYSTEMS</span>
+            </div>
+            <div class="face face--u">
+              <span class="face-no">AI</span>
+              <span class="face-cap">TOP / 2026</span>
+            </div>
+            <div class="face face--d">
+              <span class="face-no">◎</span>
+              <span class="face-cap">WR-01 / BASE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="hero-tagline" id="stageTag">AI 辅助设计 · 可定制</p>
+    <p class="hero-sub" id="stageBlurb">
+      AI 辅助设计，可定制：从一句话写剧本、拆分镜，到交出一部能看的片子；
+      搭 Bot、把大模型装进你自己的机器、把资料做成会答话的知识库；
+      网站也能从设计做到上线，交付后你自己就能改。
+      欢迎大家来交流学习，想到什么都可以直接找我聊。
+    </p>
+
+    <div class="stage-tabs" role="tablist" aria-label="切换展区">
+      <button class="stage-tab is-on" type="button" role="tab" aria-selected="true" data-ex="0"><i>01</i>影像</button>
+      <button class="stage-tab" type="button" role="tab" aria-selected="false" data-ex="1"><i>02</i>工程</button>
+      <button class="stage-tab" type="button" role="tab" aria-selected="false" data-ex="2"><i>03</i>创意</button>
+    </div>
+
+    <div class="hero-cta">
+      <button class="btn-primary" type="button" data-copy="Whwey123134">加微信聊 →</button>
+      <a class="btn-ghost" href="#works">先看作品</a>
+      <span class="hero-status"><i></i>接单中 · 一般当天回复</span>
+    </div>
+
+    <a class="hero-work" href="#works">
+      <img src="images/dierci-cover.jpg" alt="《第二次工业革命》短片封面" width="320" height="180" loading="lazy">
+      <span class="hero-work-foot"><b>第二次工业革命</b><i>2026 · 试验片</i></span>
+    </a>
+
+    <div class="hero-ruler" aria-hidden="true"></div>
+
+    <div class="hero-marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>AI 影像</span><i>·</i><span>分镜脚本</span><i>·</i><span>定制 Bot</span><i>·</i><span>本地部署大模型</span><i>·</i><span>RAG 知识库</span><i>·</i><span>网站建站</span><i>·</i><span>视觉定调</span><i>·</i><span>AI 创意</span><i>·</i>
+        <span>AI 影像</span><i>·</i><span>分镜脚本</span><i>·</i><span>定制 Bot</span><i>·</i><span>本地部署大模型</span><i>·</i><span>RAG 知识库</span><i>·</i><span>网站建站</span><i>·</i><span>视觉定调</span><i>·</i><span>AI 创意</span><i>·</i>
+      </div>
+    </div>
+
+    <ul class="hero-index">
+      <li>
+        <b>影像</b>
+        <span>短剧 · 宣传片 · 分镜脚本</span>
+      </li>
+      <li>
+        <b>AI 工程</b>
+        <span>Bot · 本地部署 · 知识库</span>
+      </li>
+      <li>
+        <b>建站</b>
+        <span>设计 · 定制 · 上线</span>
+      </li>
+      <li>
+        <b>联络</b>
+        <span>页面底部留言，或发邮件</span>
+      </li>
+    </ul>
+
+    <span class="stage-read" id="stageRead" aria-hidden="true">ROT 0.0° / 0.0°</span>
+    <span class="hero-side" aria-hidden="true">QIAN KUN STUDIO — AI ASSISTED DESIGN</span>
+  </section>
+
+  <!-- ============ 01 关于 ============ -->
+  <section class="panel section" id="about">
+    <div class="section-head">
+      <h2>关于我</h2>
+    </div>
+    <!-- 下面这段是你的自我介绍，直接改成你自己的话就行 -->
+    <div class="about-body">
+      <p>
+        爱好挺杂，读书、看片、拆原理，遇到不懂的就往根上问。
+        这几年扎在 AI 视频上，研究怎么让机器的画面有电影的味道——不是花哨，是耐看。
+      </p>
+      <p>
+        也做过多年机械设计：画图、建模、算强度，习惯了用参数和实物说话。
+        机械讲的是准确，影像讲的是感受，两件事我都在意。
+      </p>
+      <p>
+        这两年还多了两条手艺：一条是搭 Bot、把大模型装到你自己的机器上、把资料做成会答话的知识库
+        （RAG——通俗说就是让 AI 先翻你的资料再回答，不是瞎编）；
+        另一条是琢磨 AI 的新玩法，想到什么就动手试什么。
+      </p>
+      <p>
+        做事的规矩：先把需求问清楚，能做的说能做、不能做的直说，报价和交付时间写明白。
+        名字里那句「满足您的需求」，我当规矩使，不当口号喊。
+      </p>
+      <div class="tools">
+        <span class="tools-label">手上常用的</span>
+        <ul class="tools-list">
+          <li>ComfyUI</li>
+          <li>MiniMax H3</li>
+          <li>Remotion</li>
+          <li>AutoDL 云端 GPU</li>
+          <li>扣子 / Coze</li>
+        </ul>
+      </div>
+
+      <p class="about-note">
+        这段文字是草稿，替换成你自己的版本最像你。
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 02 作品 ============ -->
+  <section class="panel section" id="works">
+    <div class="section-head">
+      <h2>作品</h2>
+    </div>
+    <p class="section-lead">自己做的片子。先放一支，其余的整理好就往这儿添。</p>
+
+    <div class="works">
+      <!-- 一个作品 = 一个 .work。换真实内容时改标题、说明、年份。
+           封面三种放法，挑一种：
+           ① 用图片：<div class="work-thumb"><img src="images/封面.jpg" alt="作品名"></div>
+           ② 用视频封面：<div class="work-thumb"><video src="images/片段.mp4" muted loop playsinline></video></div>
+           ③ 链到外面（B站/抖音）：在 <article class="work"> 里加个
+              <a class="work-link" href="https://www.bilibili.com/video/xxxx">看片 →</a>
+           图片和视频都放进 personal-site/images/ 文件夹里。 -->
+      <article class="work">
+        <div class="work-thumb"><img src="images/dierci-cover.jpg" alt="《第二次工业革命》画面：1882 年纽约珍珠街电站与发电机" loading="lazy" decoding="async"></div>
+        <div class="work-meta">
+          <h3>第二次工业革命</h3>
+          <p>用代码生成的科普短片：用几何线条讲电气化怎么改变工厂——天轴、总轴、珍珠街电站。自己写脚本、自己做画面、自己配音。</p>
+          <span class="work-year">2026 · 试验片</span>
+        </div>
+      </article>
+    </div>
+
+    <p class="works-note">
+      另外几支还在整理，想看可以直接找我要——
+      <button class="copy-link" type="button" data-copy="Whwey123134">微信 Whwey123134</button>
+    </p>
+  </section>
+
+  <!-- ============ 03 服务 ============ -->
+  <section class="panel section" id="service">
+    <div class="section-head">
+      <h2>能做什么</h2>
+    </div>
+    <p class="section-lead">两条线：一条拍片子，一条搭 AI 系统。分开能接，拼在一起也能接。</p>
+
+    <div class="svc-group">
+      <h3 class="svc-group-title">影像</h3>
+      <ul class="services">
+        <li>
+          <span class="svc-no">A</span>
+          <div>
+            <h4>AI 短视频 / 短剧制作</h4>
+            <p>从剧本到成片：拆镜、生画面、配音、剪辑，一条线做完。</p>
+          </div>
+          <span class="svc-price">按项目报价</span>
+        </li>
+        <li>
+          <span class="svc-no">B</span>
+          <div>
+            <h4>分镜与脚本</h4>
+            <p>先把故事捋顺、把镜头定死，再动手做画面，少走弯路。</p>
+          </div>
+          <span class="svc-price">按集报价</span>
+        </li>
+        <li>
+          <span class="svc-no">C</span>
+          <div>
+            <h4>视觉定调</h4>
+            <p>定风格、定色彩、定质感，让一批片子看着像一套。</p>
+          </div>
+          <span class="svc-price">面议</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="svc-group">
+      <h3 class="svc-group-title">AI 工程</h3>
+      <ul class="services">
+        <li>
+          <span class="svc-no">D</span>
+          <div>
+            <h4>定制 Bot</h4>
+            <p>微信群、QQ、网页里的问答机器人：接你家的资料、按你的话术回，能报价、能派单、能转人工。</p>
+          </div>
+          <span class="svc-price">按项目报价</span>
+        </li>
+        <li>
+          <span class="svc-no">E</span>
+          <div>
+            <h4>本地部署大模型</h4>
+            <p>把模型装在你自己的机器或服务器上：数据不出门、不按次付费，适合有保密要求的活。</p>
+          </div>
+          <span class="svc-price">按项目报价</span>
+        </li>
+        <li>
+          <span class="svc-no">F</span>
+          <div>
+            <h4>RAG 知识库</h4>
+            <p>把文档、手册、图纸说明喂进去，做成「问它就知道」的助手，答案能带出处，不是瞎编。</p>
+          </div>
+          <span class="svc-price">按项目报价</span>
+        </li>
+        <li>
+          <span class="svc-no">G</span>
+          <div>
+            <h4>AI 创意</h4>
+            <p>玩法、工具、流水线：一串提示词把小说变成片、把表格变成报表、把重复活变成一键——想不到的一起想。</p>
+          </div>
+          <span class="svc-price">面议</span>
+        </li>
+      </ul>
+    </div>
+    <div class="flow-wrap">
+      <h3 class="svc-group-title">怎么合作</h3>
+      <ol class="flow">
+        <li>
+          <b>说需求</b>
+          <p>先聊清楚做什么、多长、什么时候要、预算大概多少。你不清楚也没关系，我一条条问。</p>
+        </li>
+        <li>
+          <b>报价与排期</b>
+          <p>价钱、交付时间、能改几次，写明白，不含糊。</p>
+        </li>
+        <li>
+          <b>先出样</b>
+          <p>先给你一小段样片或一版方案，方向对了再铺开，免得白干。</p>
+        </li>
+        <li>
+          <b>交付与修改</b>
+          <p>成片交付后按约定次数改；超出部分另外算，提前说清。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ 建站：AI 公司 / 个人网站 设计·定制·发布 ============ -->
+  <section class="panel section" id="site">
+    <div class="section-head">
+      <h2>建站</h2>
+    </div>
+    <p class="section-lead">
+      AI 公司官网、工作室主页、个人作品集：从设计到发布一条线，交付后你自己也能改。
+    </p>
+
+    <div class="svc-group">
+      <h3 class="svc-group-title">设计与内容</h3>
+      <ul class="services">
+        <li>
+          <span class="svc-no">H</span>
+          <div>
+            <h4>整站设计</h4>
+            <p>结构、文案、字体、配色、动效一起定。不是把模板换个字，是按你做的事重新排一遍。</p>
+          </div>
+          <span class="svc-price">按项目报价</span>
+        </li>
+        <li>
+          <span class="svc-no">I</span>
+          <div>
+            <h4>AI 素材生产</h4>
+            <p>站里要用的东西一起做：片头小动画、立绘挂件、封面图、作品短片，风格统一。</p>
+          </div>
+          <span class="svc-price">按项目报价</span>
+        </li>
+        <li>
+          <span class="svc-no">J</span>
+          <div>
+            <h4>定制功能</h4>
+            <p>左右翻页、留言板、多语言、作品筛选、客服 Bot 挂件——你要哪样加哪样，不堆没用的功能。</p>
+          </div>
+          <span class="svc-price">按功能报价</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="svc-group">
+      <h3 class="svc-group-title">交付与售后</h3>
+      <ul class="services">
+        <li>
+          <span class="svc-no">K</span>
+          <div>
+            <h4>上线发布</h4>
+            <p>域名、托管、HTTPS 一次配好，最后给你一条链接，直接发给客户。改内容不用重装。</p>
+          </div>
+          <span class="svc-price">含在项目里</span>
+        </li>
+        <li>
+          <span class="svc-no">L</span>
+          <div>
+            <h4>源码交付</h4>
+            <p>纯 HTML / CSS / JS，没有框架、没有构建、没有月费。你拿到就能打开看，也能自己改。</p>
+          </div>
+          <span class="svc-price">含在项目里</span>
+        </li>
+        <li>
+          <span class="svc-no">M</span>
+          <div>
+            <h4>内容代维护</h4>
+            <p>加作品、换配色、改文案、补一屏。按次算也行，按月承包也行，不绑着你。</p>
+          </div>
+          <span class="svc-price">按次 / 按月</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="flow-wrap">
+      <h3 class="svc-group-title">适合谁</h3>
+      <ol class="flow">
+        <li>
+          <b>个人</b>
+          <p>作品集、简历站、接单页：一屏讲清你是谁、做过什么、怎么找你。</p>
+        </li>
+        <li>
+          <b>工作室</b>
+          <p>团队主页、服务清单、案例页：客户看完就知道你能不能接他那活。</p>
+        </li>
+        <li>
+          <b>AI 公司</b>
+          <p>产品介绍、定价、文档入口：带点技术感，不像套模板发的宣传页。</p>
+        </li>
+        <li>
+          <b>先做一版</b>
+          <p>不确定要什么？先做首屏，方向对了再铺完整站，钱花在刀刃上。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ 05 问答 ============ -->
+  <section class="panel section" id="faq">
+    <div class="section-head">
+      <h2>常问的几件事</h2>
+    </div>
+    <p class="section-lead">这些都是客户真会问的，我先说明白，省得来回试探。</p>
+    <div class="faq">
+      <details class="faq-item">
+        <summary>报价怎么算？</summary>
+        <p>影像按项目或按集算；Bot、知识库按需求估工时；本地部署大模型还要另算机器和算力。你把需求说清楚，我当天能报个范围。</p>
+      </details>
+      <details class="faq-item">
+        <summary>多久能交？</summary>
+        <p>短片通常几天起，多集要排期。急单可以谈，但赶工不加钱是做不到的——这点我直说。</p>
+      </details>
+      <details class="faq-item">
+        <summary>能改几次？</summary>
+        <p>每个阶段约定修改次数，写在报价里。超出按次计，不临时加价。</p>
+      </details>
+      <details class="faq-item">
+        <summary>能不能先做一小段试试？</summary>
+        <p>可以。先做样片确认质感，满意再往下做，不满意就当交个学费。</p>
+      </details>
+      <details class="faq-item">
+        <summary>什么活不接？</summary>
+        <p>违法违规的、擦边的、以及明显做不出来的——宁可先说不行，也不接完再糊弄。</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ 06 日常 ============ -->
+  <section class="panel section" id="blog">
+    <div class="section-head">
+      <h2>日常</h2>
+    </div>
+    <p class="section-lead">碎碎念、踩坑记录、片场笔记。第一篇还在路上。</p>
+
+    <!-- 写文章时：复制一行 <li>，改日期、标题、一句话简介，
+         再把标题改成 <a href="posts/xxx.html">标题</a> 指向新页面 -->
+    <ul class="posts">
+      <li>
+        <span class="post-date">待写</span>
+        <div>
+          <p class="post-title">第一篇<span class="soon">还没动笔</span></p>
+          <p class="post-desc">想写什么就写什么，这儿是留给自己的一块地。</p>
+        </div>
+      </li>
+      <li>
+        <span class="post-date">待写</span>
+        <div>
+          <p class="post-title">踩过的坑<span class="soon">还没动笔</span></p>
+          <p class="post-desc">工具怎么用、哪里报错、怎么绕过去，记下来省得下次再踩。</p>
+        </div>
+      </li>
+      <li>
+        <span class="post-date">待写</span>
+        <div>
+          <p class="post-title">片场笔记<span class="soon">还没动笔</span></p>
+          <p class="post-desc">拍片时想到的东西，成片之后回头看，往往更有意思。</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============ 05 找我 ============ -->
+  <section class="panel section section-contact" id="contact">
+    <div class="section-head">
+      <h2>找我</h2>
+    </div>
+    <p class="contact-lead">有片子要做、有想法想聊，直接发消息——微信最快，或者用下面的留言框。</p>
+    <div class="contact-list">
+      <div class="contact-row">
+        <span class="contact-key">微信</span>
+        <span class="contact-val"><button class="copy-btn" type="button" data-copy="Whwey123134" title="点一下复制微信号">Whwey123134</button></span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-key">工作室</span>
+        <span class="contact-val">乾坤工作室</span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-key">留言</span>
+        <span class="contact-val">填在下面，点「复制留言」发我微信</span>
+      </div>
+    </div>
+
+    <!-- ============ 留言 ============ -->
+    <div class="guest" id="guest">
+      <h3>给我留言</h3>
+      <p class="guest-tip">
+        填完点「复制留言」，把内容发到我微信 Whwey123134 就行——不需要服务器、不花钱。
+        邮箱配好之后，点发送会直接用你电脑上的邮箱软件发出去。
+        想要「网页上直接留言、我随时能看」那种，得接一个免费服务（比如 Formspree），等你点头再接。
+      </p>
+      <form class="guest-form" id="guestForm" novalidate>
+        <div class="gfield">
+          <label for="gName">你的称呼</label>
+          <input id="gName" name="name" type="text" maxlength="40" placeholder="怎么称呼你（可不填）">
+        </div>
+        <div class="gfield">
+          <label for="gMsg">想说的话</label>
+          <textarea id="gMsg" name="message" maxlength="800" placeholder="随便聊，比如想做什么片子、预算多少、什么时候要"></textarea>
+        </div>
+        <div class="guest-actions">
+          <button class="gsubmit" type="submit">发送</button>
+          <button class="guest-copy" id="guestCopy" type="button" hidden>复制留言</button>
+          <span class="guest-status" id="guestStatus" role="status"></span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="panel panel-end" id="end">
+
+
+<section class="cta-band" aria-label="联系我">
+  <div class="cta-inner">
+    <p class="cta-kicker">有活要做？</p>
+    <h2 class="cta-title">说一句就行，报价当天给。</h2>
+    <div class="cta-actions">
+      <button class="btn-primary" type="button" data-copy="Whwey123134">加微信聊 →</button>
+      <a class="btn-ghost" href="#contact">去留言</a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <b>WR-满足您的需求</b>
+      <p>AI 相关 · AI 视频与内容生产</p>
+    </div>
+    <nav class="foot-nav" aria-label="页脚导航">
+      <a href="#about">关于</a>
+      <a href="#works">作品</a>
+      <a href="#service">服务</a>
+      <a href="#faq">问答</a>
+      <a href="#blog">日常</a>
+      <a href="#contact">联系</a>
+    </nav>
+    <div class="foot-contact">
+      <button class="copy-link" type="button" data-copy="Whwey123134">微信 Whwey123134</button>
+      <a href="#contact">留言 →</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© <span id="year">2026</span> WR-满足您的需求</span>
+    <a href="#hero" class="foot-top">回到顶部 ↑</a>
+  </div>
+</footer>
+  </section>
+</main>
+
+<button class="hero-mascot" id="heroMascot" type="button" aria-label="和大肥鱼聊两句" aria-controls="dfyPanel" aria-expanded="false">
+      <picture>
+        <source media="(min-width: 861px)" srcset="images/mascot-hero.webp">
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="820" height="1230" decoding="async">
+      </picture>
+    </button>
+
+
+
+
+<script src="script.js" defer></script>
+
+<!-- 大肥鱼挂件说明见下方注释 -->
+
+<!-- ============ 大肥鱼挂件（右下角小圆头像） ============ -->
+<!-- 形象：images/mascot.jpg 存在就用这张图；没有就显示下面这段矢量替身（蓝发女仆）。
+     想换形象：把一张正方形图片命名为 mascot.jpg 放进 images 文件夹即可，不用改代码。 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- 头发 / 皮肤 / 裙子 / 围裙 各一层渐变，让小人在小尺寸下也有体积感 -->
+    <linearGradient id="dfy-hair" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#a6d4ff" />
+      <stop offset="0.5" stop-color="#6ea7e8" />
+      <stop offset="1" stop-color="#3d6cb0" />
+    </linearGradient>
+    <linearGradient id="dfy-skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffeade" />
+      <stop offset="1" stop-color="#f5cab3" />
+    </linearGradient>
+    <linearGradient id="dfy-dress" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#6a9ce0" />
+      <stop offset="1" stop-color="#2b569b" />
+    </linearGradient>
+    <linearGradient id="dfy-apron" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="1" stop-color="#e3dbcd" />
+    </linearGradient>
+    <radialGradient id="dfy-blush" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f4a99e" stop-opacity="0.95" />
+      <stop offset="1" stop-color="#f4a99e" stop-opacity="0" />
+    </radialGradient>
+
+    <symbol id="dfy-mascot" viewBox="0 0 120 120">
+      <!-- 后发（齐颈短发轮廓）+ 两侧发束 -->
+      <circle cx="60" cy="49" r="30" fill="url(#dfy-hair)" />
+      <path d="M36 52 C31 62 32 74 38 82 C43 76 42 64 43 54 Z" fill="url(#dfy-hair)" />
+      <path d="M84 52 C89 62 88 74 82 82 C77 76 78 64 77 54 Z" fill="url(#dfy-hair)" />
+      <!-- 后发 -->
+      <circle cx="60" cy="49" r="30" fill="url(#dfy-hair)" />
+      <!-- 脸 -->
+      <ellipse cx="60" cy="56" rx="21" ry="20" fill="url(#dfy-skin)" />
+      <!-- 下巴阴影 -->
+      <path d="M43 62 q17 13 34 0 q-17 10 -34 0 Z" fill="#e2a288" opacity="0.2" />
+      <!-- 刘海 -->
+      <path d="M39 47 Q45 21 60 21 Q75 21 81 47 Q73 37 66 39 Q60 45 54 39 Q47 37 39 47 Z" fill="url(#dfy-hair)" />
+      <!-- 发丝高光 -->
+      <path d="M46 33 Q55 24 64 32" stroke="#e6f3ff" stroke-width="2.8" stroke-linecap="round" fill="none" opacity="0.8" />
+      <!-- 女仆头饰 -->
+      <path d="M41 31 Q60 19 79 31 L79 34 Q60 25 41 34 Z" fill="#ffffff" opacity="0.96" />
+      <path d="M41 31 q-3.4 -2.6 -0.8 -5.2 q2.6 -1.6 3.4 1.8 Z" fill="#ffffff" />
+      <path d="M79 31 q3.4 -2.6 0.8 -5.2 q-2.6 -1.6 -3.4 1.8 Z" fill="#ffffff" />
+      <!-- 眼睛 -->
+      <ellipse cx="51" cy="58.5" rx="4.3" ry="5.5" fill="#25314d" />
+      <ellipse cx="69" cy="58.5" rx="4.3" ry="5.5" fill="#25314d" />
+      <circle cx="52.6" cy="56.4" r="1.7" fill="#ffffff" />
+      <circle cx="70.6" cy="56.4" r="1.7" fill="#ffffff" />
+      <circle cx="49.2" cy="61" r="0.9" fill="#8fbcf0" />
+      <circle cx="67.2" cy="61" r="0.9" fill="#8fbcf0" />
+      <!-- 腮红 -->
+      <ellipse cx="45" cy="67" rx="5" ry="3" fill="url(#dfy-blush)" />
+      <ellipse cx="75" cy="67" rx="5" ry="3" fill="url(#dfy-blush)" />
+      <!-- 嘴 -->
+      <path d="M57 71 q3 2.6 6 0" stroke="#a2665a" stroke-width="1.6" fill="none" stroke-linecap="round" />
+      <!-- 脖子 -->
+      <rect x="56" y="73" width="8" height="6" rx="2" fill="#f3c4ac" />
+      <!-- 连衣裙（只露肩胸，够小尺寸识别） -->
+      <path d="M47 80 Q60 76 73 80 L79 104 H41 Z" fill="url(#dfy-dress)" />
+      <path d="M53 80 Q60 85 67 80 L65 76 Q60 80 55 76 Z" fill="#8fbcf0" />
+      <path d="M55 82 L65 82 L67 104 H53 Z" fill="url(#dfy-apron)" />
+      <circle cx="60" cy="88" r="2" fill="#8fbcf0" />
+      <!-- 泡泡袖 + 袖口 -->
+      <ellipse cx="45" cy="84" rx="5.6" ry="5" fill="url(#dfy-hair)" />
+      <ellipse cx="75" cy="84" rx="5.6" ry="5" fill="url(#dfy-hair)" />
+      <ellipse cx="45" cy="89.5" rx="3.8" ry="2.6" fill="#fdfaf5" />
+      <ellipse cx="75" cy="89.5" rx="3.8" ry="2.6" fill="#fdfaf5" />
+    </symbol>
+  </defs>
+</svg>
+
+<div class="dfy" id="dfy">
+  <div class="dfy-panel" id="dfyPanel" role="dialog" aria-label="大肥鱼小窗口">
+    <div class="dfy-head">
+      <span class="dfy-avatar">
+        <svg aria-hidden="true"><use href="#dfy-mascot"></use></svg>
+      </span>
+      <div class="dfy-id">
+        <span class="dfy-name">大肥鱼</span>
+        <span class="dfy-sub">王瑞的小助手 · 答不上就转给他</span>
+      </div>
+      <button class="dfy-close" id="dfyClose" type="button" aria-label="关掉">×</button>
+    </div>
+    <div class="dfy-log" id="dfyLog" aria-live="polite"></div>
+    <div class="dfy-quick" id="dfyQuick">
+      <button type="button" data-q="报价怎么算">报价怎么算</button>
+      <button type="button" data-q="你能做什么">你能做什么</button>
+      <button type="button" data-q="能做本地部署吗">本地部署</button>
+      <button type="button" data-q="怎么联系">怎么联系</button>
+    </div>
+    <form class="dfy-form" id="dfyForm">
+      <input id="dfyInput" type="text" maxlength="120" placeholder="问点什么，比如「报价怎么算」" aria-label="输入问题">
+      <button type="submit">发送</button>
+    </form>
+    <p class="dfy-note">现在只是本地脚本在答，不联网、不花钱；等接上大模型，才是真聊天。</p>
+  </div>
+  <button class="dfy-btn" id="dfyBtn" type="button" aria-label="打开大肥鱼小窗口" aria-expanded="false">
+    <svg aria-hidden="true"><use href="#dfy-mascot"></use></svg>
+  </button>
+</div>
+
+
+<!-- 分页指示：第几屏 / 共几屏，加左右箭头 -->
+<div class="pager-hint" aria-hidden="true">
+  <b id="pagerNow">01</b>
+  <span>/ <span id="pagerTotal">08</span></span>
+  <span class="pager-arrows">
+    <button type="button" data-dir="-1" aria-label="上一屏">←</button>
+    <button type="button" data-dir="1" aria-label="下一屏">→</button>
+  </span>
+</div>
+</body>
+</html>
