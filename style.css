@@ -2521,3 +2521,326 @@ html.on-stage .progress { background: var(--stage-ink, #101112); }
   padding: 0 12px;
 }
 .work:hover .work-thumb.is-plain::before { border-color: var(--accent); inset: 6px; }
+
+
+/* ===== 素材库画廊 + 灯箱（跟随主题变量） ===== */
+.gallery-wrap { margin-top:48px; padding-top:28px; border-top:1px solid var(--hair); }
+.gallery-head { display:flex; justify-content:space-between; align-items:flex-start; gap:18px; flex-wrap:wrap; margin-bottom:16px; }
+.gallery-lead { margin:8px 0 0; font-size:14px; line-height:1.78; color:var(--muted); max-width:50ch; }
+.gal-filters { display:flex; gap:8px; }
+.gal-filters button {
+  font:inherit; font-size:12.5px; letter-spacing:.06em; padding:7px 15px; cursor:pointer;
+  color:var(--muted); background:transparent; border:1px solid var(--hair); border-radius:999px; transition:.2s var(--ease, ease);
+}
+.gal-filters button:hover { color:var(--ink); border-color:var(--faint); }
+.gal-filters button.on { color:var(--ink); border-color:var(--ink); background:var(--thumb-a); }
+
+.gallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(196px,1fr)); gap:14px; }
+.gal-item {
+  position:relative; aspect-ratio:4/3; overflow:hidden; cursor:zoom-in;
+  background:var(--thumb-b); border:1px solid var(--hair);
+}
+.gal-item img { width:100%; height:100%; object-fit:cover; display:block;
+  transition:transform .7s var(--ease, cubic-bezier(.22,.68,.24,1)); }
+.gal-item:hover img { transform:scale(1.055); }
+.gal-item:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+
+.gal-item.is-video { cursor:pointer; }
+.gal-item.is-video::after {
+  content:''; position:absolute; left:50%; top:50%; width:48px; height:48px; margin:-24px 0 0 -24px;
+  border-radius:50%; background:rgba(12,12,11,.46); border:1px solid rgba(255,255,255,.62);
+  box-shadow:0 8px 24px rgba(0,0,0,.34); transition:.24s var(--ease, ease);
+}
+.gal-item.is-video::before {
+  content:''; position:absolute; left:50%; top:50%; margin:-8px 0 0 -5px; z-index:2;
+  border-left:12px solid #fff; border-top:8px solid transparent; border-bottom:8px solid transparent;
+}
+.gal-item.is-video:hover::after { background:rgba(12,12,11,.7); transform:scale(1.08); }
+
+.gal-cap {
+  position:absolute; left:0; right:0; bottom:0; padding:24px 12px 10px;
+  font-size:11.5px; letter-spacing:.08em; color:#fff;
+  background:linear-gradient(transparent, rgba(0,0,0,.66));
+  opacity:0; transition:opacity .24s var(--ease, ease);
+}
+.gal-item:hover .gal-cap, .gal-item:focus-visible .gal-cap { opacity:1; }
+.gallery-note { margin:18px 0 0; font-size:12.5px; color:var(--muted); letter-spacing:.04em; }
+
+.lightbox {
+  position:fixed; inset:0; z-index:999; display:none; align-items:center; justify-content:center; padding:26px;
+  background:rgba(8,8,8,.92); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+}
+.lightbox.open { display:flex; animation:lbIn .22s ease; }
+@keyframes lbIn { from { opacity:0 } to { opacity:1 } }
+.lightbox-body { display:flex; align-items:center; justify-content:center; }
+.lightbox img, .lightbox video { max-width:92vw; max-height:86vh; box-shadow:0 30px 90px rgba(0,0,0,.6); }
+.lightbox-close {
+  position:absolute; top:20px; right:24px; width:42px; height:42px; border-radius:50%; cursor:pointer;
+  color:#fff; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.3); font-size:20px; line-height:1;
+}
+.lightbox-close:hover { background:rgba(255,255,255,.22); }
+.lightbox-cap { position:absolute; left:0; right:0; bottom:24px; text-align:center; color:rgba(255,255,255,.82); font-size:12.5px; letter-spacing:.08em; }
+
+@media (max-width:640px){
+  .gallery { grid-template-columns:repeat(auto-fill,minmax(148px,1fr)); gap:10px; }
+  .gal-filters button { padding:6px 12px; font-size:12px; }
+}
+
+/* ==========================================================
+   Design World 首屏（黑场 + 3D 玻璃方块折射 · 色散）
+   结构与数值照 MotionSites「Design World」提示词还原
+   ========================================================== */
+#hero.dw {
+  --pad-x: clamp(20px, 6.95vw, 120px);
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 520px;
+  padding: 0;
+  display: block;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+}
+#hero.dw::before { content: none; }
+#hero.dw::after { content: none; }
+#scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+#scene.dragging { cursor: grabbing; }
+.dw-ui {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.dw-ui a,
+.dw-ui button { pointer-events: auto; }
+.dw .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* 顶部 */
+.dw-nav {
+  position: absolute;
+  top: clamp(24px, 4.7vh, 40px);
+  left: var(--pad-x);
+  right: var(--pad-x);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dw-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 15px;
+  letter-spacing: -.01em;
+}
+.dw-logo-mark {
+  width: 20px;
+  height: 40px;
+  background: #fff;
+  border-radius: 0 20px 20px 0;
+}
+.dw-logo b { font-weight: 700; }
+.dw-logo span { font-weight: 400; }
+.dw-nav-links {
+  display: flex;
+  gap: clamp(20px, 4.1vw, 60px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.dw-nav-links a {
+  position: relative;
+  color: #fff;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+}
+.dw-nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .35s ease;
+}
+.dw-nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+/* 左右箭头 */
+.dw-arrows {
+  position: absolute;
+  top: 18.9%;
+  left: 76.7%;
+  display: flex;
+  gap: 32px;
+  transform: translate(-19px, -50%);
+}
+.dw-arrow {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2.5px solid #fff;
+  background: transparent;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background .25s, color .25s;
+}
+.dw-arrow svg { width: 18px; height: 18px; }
+.dw-arrow:hover { background: #fff; color: #000; }
+
+/* 右侧圆点 */
+.dw-dots {
+  position: absolute;
+  right: calc(var(--pad-x) - 7px);
+  top: 49.4%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 33px;
+}
+.dw-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: #fff;
+  cursor: pointer;
+  padding: 0;
+  transition: background .25s;
+}
+.dw-dot.active { background: transparent; }
+
+/* 左下文案 */
+.dw-tagline {
+  position: absolute;
+  left: var(--pad-x);
+  bottom: clamp(40px, 7.5vh, 70px);
+  margin: 0;
+  font-size: clamp(24px, 2.65vw, 44px);
+  line-height: 1.2;
+  font-weight: 300;
+  letter-spacing: -.01em;
+  color: #fff;
+}
+.dw-tagline strong { font-weight: 700; display: block; }
+
+/* 按钮 + 长线 + 巨大描边数字 */
+.dw-cta-row {
+  position: absolute;
+  left: 45.6%;
+  right: clamp(200px, 17vw, 290px);
+  top: 88.7%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+}
+.dw-cta {
+  flex: none;
+  padding: 0 15px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid rgba(255, 255, 255, .85);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, .15);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 400;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .25s, color .25s;
+  white-space: nowrap;
+}
+.dw-cta:hover { background: #fff; color: #000; }
+.dw-cta-line {
+  flex: 1;
+  height: 1.5px;
+  background: rgba(255, 255, 255, .8);
+  min-width: 40px;
+}
+.dw-count {
+  flex: none;
+  font-size: clamp(140px, 19.8vw, 360px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -.02em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, .9);
+  transform: translateY(6%);
+  user-select: none;
+}
+
+/* 加载提示 */
+.dw-loader {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 12px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  opacity: .6;
+  transition: opacity .6s;
+  color: #fff;
+}
+.dw-loader.done { opacity: 0; }
+
+/* 首屏时藏掉站点自己的顶栏与翻页指示，避免两套 UI 打架 */
+html.on-stage .nav { opacity: 0; pointer-events: none; transition: opacity .3s; }
+html.on-stage .pager-hint,
+html.on-stage .progress,
+html.on-stage .stage-read { opacity: 0; pointer-events: none; }
+
+@media (max-width: 900px), (max-aspect-ratio: 1/1) {
+  .dw-arrows {
+    left: auto;
+    right: var(--pad-x);
+    top: 15%;
+    transform: translateY(-50%);
+    gap: 14px;
+  }
+  .dw-tagline { bottom: clamp(150px, 20vh, 220px); }
+  .dw-cta-row {
+    left: var(--pad-x);
+    right: -3vw;
+    top: auto;
+    bottom: 24px;
+    transform: none;
+  }
+  .dw-count { font-size: clamp(120px, 22vw, 200px); }
+}
+@media (max-width: 640px) {
+  .dw-nav-links { gap: 16px; }
+  .dw-nav-links a,
+  .dw-logo { font-size: 13px; }
+  .dw-dots { gap: 20px; right: 16px; }
+  .dw-dot { width: 10px; height: 10px; }
+  .dw-cta-row { right: -8vw; }
+  .dw-count { font-size: 120px; }
+}
+@media (max-width: 420px) {
+  .dw-nav-links li:nth-child(2) { display: none; }
+}

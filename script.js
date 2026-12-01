@@ -1378,3 +1378,95 @@ if (pagerEl) {
   };
   requestAnimationFrame(tick);
 })();
+
+/* ===== 素材库画廊 + 灯箱 ===== */
+(function () {
+  var gallery = document.getElementById('gallery');
+  if (!gallery) return;
+
+  var stills = [];
+  for (var i = 1; i <= 13; i++) {
+    var a = String(i).padStart(2, '0');
+    stills.push({ src: 'images/gallery/g' + a + '-comfyui_000' + a + '.jpg', cap: 'ComfyUI 出图 ' + a });
+  }
+  stills.push({ src: 'images/gallery/g14-demo_a_beauty_00001.jpg', cap: '人像 · 质感试验' });
+  stills.push({ src: 'images/gallery/g15-demo_b_env_00001.jpg', cap: '场景 · 质感试验' });
+  stills.push({ src: 'images/gallery/g16-demo_c_anime_00001.jpg', cap: '动画风 · 质感试验' });
+
+  var videos = [];
+  for (var v = 14; v <= 19; v++) {
+    var n = v - 13;
+    videos.push({
+      video: true,
+      src: 'videos/v' + v + '.mp4',
+      poster: 'images/gallery/v' + v + '-poster.jpg',
+      cap: '片段 ' + String(n).padStart(2, '0') + ' · 带音轨'
+    });
+  }
+
+  var items = stills.concat(videos);
+
+  gallery.innerHTML = items.map(function (it, idx) {
+    var thumb = it.video ? it.poster : it.src;
+    return '<div class="gal-item' + (it.video ? ' is-video' : '') + '" tabindex="0" role="button" data-i="' + idx + '" aria-label="' + it.cap + '">' +
+      '<img src="' + thumb + '" alt="' + it.cap + '" loading="lazy" decoding="async">' +
+      '<span class="gal-cap">' + it.cap + '</span></div>';
+  }).join('');
+
+  // 灯箱
+  var lb = document.createElement('div');
+  lb.className = 'lightbox';
+  lb.innerHTML = '<button class="lightbox-close" type="button" aria-label="关闭">×</button>' +
+    '<div class="lightbox-body"></div><div class="lightbox-cap"></div>';
+  document.body.appendChild(lb);
+  var bodyEl = lb.querySelector('.lightbox-body');
+  var capEl = lb.querySelector('.lightbox-cap');
+
+  function open(it) {
+    bodyEl.innerHTML = it.video
+      ? '<video src="' + it.src + '" poster="' + (it.poster || '') + '" controls autoplay playsinline></video>'
+      : '<img src="' + it.src + '" alt="' + it.cap + '">';
+    capEl.textContent = it.cap;
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function close() {
+    lb.classList.remove('open');
+    bodyEl.innerHTML = '';
+    document.body.style.overflow = '';
+  }
+
+  lb.addEventListener('click', function (e) {
+    if (e.target === lb || e.target.closest('.lightbox-close')) close();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && lb.classList.contains('open')) close();
+  });
+
+  gallery.addEventListener('click', function (e) {
+    var el = e.target.closest('.gal-item');
+    if (el) open(items[+el.dataset.i]);
+  });
+  gallery.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      var el = e.target.closest('.gal-item');
+      if (el) { e.preventDefault(); open(items[+el.dataset.i]); }
+    }
+  });
+
+  // 筛选
+  var f = document.getElementById('galFilters');
+  if (f) {
+    f.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      Array.prototype.forEach.call(f.children, function (x) { x.classList.toggle('on', x === b); });
+      var k = b.dataset.kind;
+      Array.prototype.forEach.call(gallery.querySelectorAll('.gal-item'), function (el) {
+        var it = items[+el.dataset.i];
+        var show = k === 'all' || (k === 'video') === !!it.video;
+        el.style.display = show ? '' : 'none';
+      });
+    });
+  }
+})();
