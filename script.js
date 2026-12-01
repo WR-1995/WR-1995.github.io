@@ -596,17 +596,16 @@ if (pagerEl) {
   var gallery = document.getElementById('gallery');
   if (!gallery) return;
 
+  // 12 张画面（重复的 g13 / g14 / g15 / g16 已去掉：前一张同造型、后三张就是视频封面）
   var stills = [];
-  for (var i = 1; i <= 13; i++) {
+  for (var i = 1; i <= 12; i++) {
     var a = String(i).padStart(2, '0');
     stills.push({ src: 'images/gallery/g' + a + '-comfyui_000' + a + '.jpg', cap: 'ComfyUI 出图 ' + a });
   }
-  stills.push({ src: 'images/gallery/g14-demo_a_beauty_00001.jpg', cap: '人像 · 质感试验' });
-  stills.push({ src: 'images/gallery/g15-demo_b_env_00001.jpg', cap: '场景 · 质感试验' });
-  stills.push({ src: 'images/gallery/g16-demo_c_anime_00001.jpg', cap: '动画风 · 质感试验' });
 
+  // 4 段视频（v18/v19 与 v15/v16 内容重复，已去掉），带声音
   var videos = [];
-  for (var v = 14; v <= 19; v++) {
+  for (var v = 14; v <= 17; v++) {
     var n = v - 13;
     videos.push({
       video: true,
@@ -636,7 +635,7 @@ if (pagerEl) {
 
   function open(it) {
     bodyEl.innerHTML = it.video
-      ? '<video src="' + it.src + '" poster="' + (it.poster || '') + '" controls autoplay muted playsinline></video>'
+      ? '<video src="' + it.src + '" poster="' + (it.poster || '') + '" controls autoplay playsinline></video>'
       : '<img src="' + it.src + '" alt="' + it.cap + '">';
     capEl.textContent = it.cap;
     lb.classList.add('open');
