@@ -2485,3 +2485,39 @@ html.on-stage .progress { background: var(--stage-ink, #101112); }
 .section.panel { display: flex; flex-direction: column; }
 .section.panel > *:first-child { margin-top: auto; }
 .section.panel > *:last-child { margin-bottom: auto; }
+
+/* 没有封面的作品：用一块"技术牌"占位，不留假图 */
+.work-thumb.is-plain {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, .8vh, 12px);
+  background:
+    repeating-linear-gradient(45deg, transparent 0 11px, color-mix(in srgb, var(--ink) 5%, transparent) 11px 12px),
+    var(--thumb-b);
+}
+.work-thumb.is-plain::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid var(--hair);
+}
+.work-thumb.is-plain span {
+  position: static;
+  font-family: var(--mono);
+  font-size: clamp(10px, .3vw + 6px, 14px);
+  letter-spacing: .34em;
+  color: var(--muted);
+}
+.work-thumb.is-plain i {
+  font-style: normal;
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: clamp(15px, .5vw + 9px, 24px);
+  letter-spacing: -.01em;
+  color: var(--ink);
+  text-align: center;
+  padding: 0 12px;
+}
+.work:hover .work-thumb.is-plain::before { border-color: var(--accent); inset: 6px; }
