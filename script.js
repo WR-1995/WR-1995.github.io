@@ -63,7 +63,7 @@ const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
 // ---------- 2. 皮肤切换 ----------
-const THEME_KEY = 'wr-site-theme';
+const THEME_KEY = 'wr-theme-v2';
 const THEMES = [
   { id: 'dark', label: '纯黑夜场', short: '夜场' },
   { id: 'paper', label: '米白纸感', short: '米白' },
